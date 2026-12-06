@@ -1,0 +1,18 @@
+{
+  "name": "lylylocks-apercu",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aperçu privé du site LylyLocks (une page, en français).",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "python -m http.server 4174 --bind 127.0.0.1 --directory dist",
+    "test": "node build.mjs && node tests/verifier-parcours.mjs && node tests/verifier-modes.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

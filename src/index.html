@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{page.titre}}</title>
+  <meta name="description" content="{{page.description}}">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="format-detection" content="telephone=no, email=no, address=no">
+  <meta name="theme-color" content="#191412">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="fonts/playfair-display-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/playfair-display-latin-variable-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/montserrat-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/ouverture.js"></script>
+  <script type="module" src="js/galerie.js"></script>
+</head>
+<body id="haut">
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ============ EN-TÊTE ============ -->
+  <header class="entete">
+    <div class="conteneur entete-inner">
+      <a class="marque" href="#haut">
+        {{{logo}}}
+        <span class="marque-nom">{{marque.nom}}</span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <ul class="nav-liste" role="list">
+          <li class="nav-lien"><a href="#prestations">Prestations</a></li>
+          <li class="nav-lien"><a href="#avant-apres">Avant · après</a></li>
+          <li class="nav-lien"><a href="#realisations">Réalisations</a></li>
+          <li>
+            <a class="bouton bouton-clair bouton-entete" href="#rendez-vous">
+              <span class="libelle-long">Prendre rendez-vous</span>
+              <span class="libelle-court" aria-hidden="true">Rendez-vous</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" tabindex="-1">
+
+    <!-- ============ OUVERTURE : diaporama plein écran ============ -->
+    <section class="hero" aria-labelledby="hero-titre" style="--duree: {{accueil.dureeDiapositive}}ms">
+      <div class="diaporama" aria-hidden="true" data-duree="{{accueil.dureeDiapositive}}">
+        {{{diapositives}}}
+      </div>
+      <div class="conteneur hero-etiquette">{{{etiquette-apercu}}}</div>
+      <div class="conteneur hero-contenu">
+        <div class="hero-texte">
+          <p class="surtitre surtitre-hero">{{accueil.surtitre}}</p>
+          <h1 id="hero-titre" class="hero-titre">{{{titre-accueil}}}</h1>
+          <p class="hero-intro">{{accueil.introduction}}</p>
+          <div class="hero-actions">
+            <a class="bouton bouton-clair" href="#prestations">
+              {{accueil.action}}
+              <svg class="icone icone-bas" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="hero-realisations" href="#realisations">
+              {{{pastilles}}}
+              <span class="hero-realisations-texte">{{accueil.lienRealisations}}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- Commandes du diaporama (affichées par ouverture.js) -->
+      <div class="diaporama-commandes" role="group" aria-label="Diaporama de l’ouverture" hidden>
+        <div class="diaporama-points">
+          {{{points-diaporama}}}
+        </div>
+        <button type="button" class="diaporama-pause" aria-label="Mettre le diaporama en pause">
+          <svg class="icone icone-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 3.5v9M10.5 3.5v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <svg class="icone icone-lecture" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.2v9.6L12.5 8z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ PRESTATIONS ============ -->
+    <section class="section prestations" id="prestations" aria-labelledby="prestations-titre">
+      <div class="conteneur">
+        <div class="section-tete">
+          <p class="surtitre" aria-hidden="true">01</p>
+          <h2 id="prestations-titre" class="titre-section">{{prestations.titre}}</h2>
+          <p class="section-intro">{{prestations.introduction}}</p>
+        </div>
+        <div class="groupes">
+          {{{groupes-prestations}}}
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AVANT · APRÈS ============ -->
+    <section class="section avant-apres" id="avant-apres" aria-labelledby="avant-apres-titre">
+      <div class="conteneur">
+        <div class="section-tete">
+          <p class="surtitre" aria-hidden="true">02</p>
+          <h2 id="avant-apres-titre" class="titre-section">{{realisations.avantApres.titre}}</h2>
+          <p class="section-intro">{{realisations.avantApres.introduction}}</p>
+        </div>
+        <ul class="avap-liste" role="list" data-collection="avant-apres" data-nom="{{realisations.avantApres.titre}}">
+          {{{avant-apres}}}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ RÉALISATIONS : une rangée par style ============ -->
+    <section class="section realisations" id="realisations" aria-labelledby="realisations-titre">
+      <div class="conteneur">
+        <div class="section-tete">
+          <p class="surtitre" aria-hidden="true">03</p>
+          <h2 id="realisations-titre" class="titre-section">{{realisations.titre}}</h2>
+          <p class="section-intro">{{realisations.introduction}}</p>
+        </div>
+        <div class="rangees">
+          {{{rangees}}}
+        </div>
+      </div>
+    </section>
+
+    <!-- Visionneuse partagée (ouverte par galerie.js) -->
+    <dialog class="visionneuse" id="visionneuse" aria-labelledby="visionneuse-legende">
+      <button type="button" class="visionneuse-bouton visionneuse-fermer" aria-label="Fermer la photo">
+        <svg class="icone" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m3.5 3.5 9 9m0-9-9 9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+      <p class="visionneuse-compteur" id="visionneuse-compteur"></p>
+      <div class="visionneuse-scene">
+        <figure class="visionneuse-figure">
+          <div class="visionneuse-cadre" id="visionneuse-cadre"></div>
+          <figcaption class="visionneuse-legende" id="visionneuse-legende"></figcaption>
+        </figure>
+      </div>
+      <button type="button" class="visionneuse-bouton visionneuse-precedent" aria-label="Photo précédente">
+        <svg class="icone" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" class="visionneuse-bouton visionneuse-suivant" aria-label="Photo suivante">
+        <svg class="icone" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </dialog>
+
+    <!-- ============ RENDEZ-VOUS ============ -->
+    <section class="rdv" id="rendez-vous" aria-labelledby="rdv-titre" data-mode="{{{mode-reservation}}}">
+      <div class="conteneur rdv-grille">
+        <div class="rdv-intro">
+          <p class="surtitre" aria-hidden="true">04</p>
+          <h2 id="rdv-titre" class="titre-section">{{reservation.titre}}</h2>
+          <p class="rdv-texte">{{{texte-reservation}}}</p>
+        </div>
+
+        <!-- Étapes 1 et 2 : carte claire -->
+        <form class="rdv-form" id="form-rdv" novalidate>
+          <fieldset class="champ" id="champ-prestation" aria-describedby="aide-prestation erreur-prestation">
+            <legend class="champ-titre"><span class="etape" aria-hidden="true">1</span>Prestation</legend>
+            <p class="champ-aide" id="aide-prestation">{{{aide-prestation}}}</p>
+            <p class="champ-erreur" id="erreur-prestation" aria-live="assertive"></p>
+            {{{options-prestations}}}
+          </fieldset>
+
+          <fieldset class="champ champ-moment" id="champ-moment" aria-describedby="aide-moment">
+            <legend class="champ-titre"><span class="etape" aria-hidden="true">2</span>Moment souhaité <span class="facultatif">(facultatif)</span></legend>
+            <p class="champ-aide" id="aide-moment">Une préférence seulement : aucun créneau n’est réservé.</p>
+            <div class="options-moment">
+              {{{options-moments}}}
+            </div>
+          </fieldset>
+        </form>
+
+        <!-- Étape 3 : récapitulatif en forme de ticket (sous le formulaire sur mobile, à droite sur grand écran) -->
+        <div class="rdv-conclusion" id="rdv-conclusion">
+          <div class="ticket-tete">
+            <span class="ticket-logo" aria-hidden="true">{{{logo-ticket}}}</span>
+            <div>
+              <p class="ticket-marque" aria-hidden="true">{{marque.nom}}</p>
+              <h3 class="recap-titre" id="recap-titre"><span class="etape etape-petite" aria-hidden="true">3</span>Votre demande</h3>
+            </div>
+          </div>
+          <div class="recap" role="group" aria-labelledby="recap-titre">
+            <dl class="recap-liste">
+              <div><dt>Prestation</dt><dd id="recap-prestation">Aucune prestation choisie</dd></div>
+              <div><dt>Durée estimée</dt><dd id="recap-duree">—</dd></div>
+              <div class="recap-moment"><dt>Moment souhaité</dt><dd id="recap-moment">Sans préférence</dd></div>
+            </dl>
+          </div>
+          <div class="ticket-perforation" aria-hidden="true"></div>
+          {{{action-reservation}}}
+          <p class="rdv-statut" id="rdv-statut" aria-live="polite"></p>
+          <noscript><p class="rdv-statut">Activez JavaScript pour essayer la demande de rendez-vous.</p></noscript>
+        </div>
+
+        <div class="resultat" id="resultat" hidden>
+          <span class="resultat-icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3 class="resultat-titre" id="resultat-titre" tabindex="-1">Simulation terminée</h3>
+          <p class="resultat-fictif">Cette demande est fictive.</p>
+          <dl class="recap-liste">
+            <div><dt>Prestation</dt><dd id="resultat-prestation"></dd></div>
+            <div><dt>Durée estimée</dt><dd id="resultat-duree"></dd></div>
+            <div><dt>Moment souhaité</dt><dd id="resultat-moment"></dd></div>
+          </dl>
+          <p class="resultat-note">Aucune donnée n’a été envoyée ni enregistrée.</p>
+          <button type="button" class="bouton bouton-plein" id="recommencer">Choisir une autre prestation</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INFORMATIONS PRATIQUES ============ -->
+    <section class="section infos" id="informations" aria-labelledby="infos-titre">
+      <div class="conteneur infos-grille">
+        <div class="section-tete">
+          <p class="surtitre" aria-hidden="true">05</p>
+          <h2 id="infos-titre" class="titre-section titre-moyen">{{infos.titre}}</h2>
+        </div>
+        <dl class="infos-liste">
+          {{{infos}}}
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PIED DE PAGE ============ -->
+  <footer class="pied">
+    <div class="conteneur pied-grille">
+      <div class="pied-marque">
+        <a class="marque marque-pied" href="#haut">
+          {{{logo-pied}}}
+          <span class="marque-nom">{{marque.nom}}</span>
+        </a>
+        <p class="pied-texte">{{accueil.introduction}}</p>
+      </div>
+      <nav class="pied-nav" aria-labelledby="pied-nav-titre">
+        <p class="pied-titre" id="pied-nav-titre">Navigation</p>
+        <ul class="pied-liens" role="list">
+          <li><a href="#prestations">Prestations</a></li>
+          <li><a href="#avant-apres">Avant · après</a></li>
+          <li><a href="#realisations">Réalisations</a></li>
+          <li><a href="#rendez-vous">Rendez-vous</a></li>
+          <li><a href="#informations">Informations pratiques</a></li>
+        </ul>
+      </nav>
+      <div class="pied-rdv">
+        <p class="pied-titre">Horaires</p>
+        <p class="pied-texte">{{infos.horaires}}</p>
+        <a class="bouton bouton-clair bouton-compact" href="#rendez-vous">Prendre rendez-vous{{{icone-fleche}}}</a>
+      </div>
+    </div>
+    <div class="conteneur">
+      <div class="pied-bas">
+        <p>© {{marque.nom}}</p>
+        <a class="pied-haut" href="#haut">
+          Haut de page
+          <span class="pied-haut-icone" aria-hidden="true"><svg class="icone" viewBox="0 0 16 16" focusable="false"><path d="M8 13.5v-10M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/json" id="donnees-site">{{{donnees-json}}}</script>
+</body>
+</html>
