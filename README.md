@@ -30,6 +30,24 @@ npm test                                                        # build + both c
 If Chrome is not at its default location, set `$env:CHROME_PATH` before running the tests.
 Without Python, any static server pointed at `dist/` works. Asset paths are relative.
 
+## Deploying on Vercel
+
+`vercel.json` holds everything Vercel needs; there is nothing to set in the dashboard.
+
+1. On vercel.com: **Add New… → Project → Import** the GitHub repository `lonadonia/LylyLocks`.
+2. Keep the detected settings: framework **Other**, build `node build.mjs`, output `dist`
+   (all read from `vercel.json`). No environment variables are needed.
+3. **Deploy.** Every push to `main` then redeploys automatically.
+
+The build has no dependencies (Node 18+; Vercel's default Node version works). `npm install` only
+fetches `playwright-core` for the local tests; it downloads no browser and does not affect the site.
+
+`vercel.json` also sends, on every file, `X-Robots-Tag: noindex, nofollow` (the preview stays out
+of search engines, images included) plus basic security headers, and long cache lifetimes for
+fonts (1 year) and images (1 day, refreshed in the background). The production URL is reachable by
+anyone who has it; to restrict it, enable **Vercel Authentication** under
+*Settings → Deployment Protection*.
+
 ## Where things live
 
 | What | File |
@@ -43,6 +61,7 @@ Without Python, any static server pointed at `dist/` works. Asset paths are rela
 | Booking modes and link building | `src/js/reservation.js` |
 | French typography (non-breaking spaces) | `src/js/texte.js` |
 | Build script | `build.mjs` → writes `dist/` |
+| Vercel settings (build, output folder, headers) | `vercel.json` |
 | Mode fixtures for tests | `tests/fixtures/*.mjs` |
 
 ## Using approved information later
@@ -72,7 +91,8 @@ Edit `src/donnees-lylylocks.js`, run `node build.mjs`, then re-run the checks.
    If the destination is missing or invalid (e.g. `http://`), the site **falls back to the
    simulation** and `node build.mjs` prints a ⚠ warning.
 5. **Going public**: set `apercu.actif: false` to remove the « Aperçu · Données fictives » label,
-   and remove `<meta name="robots" content="noindex, nofollow">` from `src/index.html`.
+   remove `<meta name="robots" content="noindex, nofollow">` from `src/index.html`, and remove
+   the `X-Robots-Tag` header from `vercel.json`.
 6. **Photos**
    - Opening slideshow: `accueil.diapositives` (`nom`, `position` = the point kept visible when
      the photo is cropped) and `accueil.dureeDiapositive` (ms). Each `nom` needs
